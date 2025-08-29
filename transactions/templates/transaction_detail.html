@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+
+{% block title %}Szczególy Transakcji{% endblock %}
+
+    <title>Szczególy</title>
+
+{% block content %}
+    <p>Kwota: {{transaction.kwota}}</p>
+    <p>Opis: {{transaction.opis}}</p>
+    <p>Kategoria: {{transaction.kategoria}}</p>
+    <p>Typ: {{transaction.typ}}</p>
+
+    <div class="d-flex gap-2">
+        <a href="{% url "transaction_delete" transaction.pk %}" class="btn btn-danger">Usuń</a>
+        <a href="{% url 'transactions_list' %}" class="btn btn-outline-secondary">Powrót do listy</a>
+        <a href="{% url "transaction_edit" transaction.pk %}" class="btn btn-primary">Edytuj</a>
+    </div>
+{% endblock %}

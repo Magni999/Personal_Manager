@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Twój dashboard</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <canvas id="chartMonthly" width="600" height="400"></canvas>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3">
+                <p><strong>Przychody:</strong> {{ suma_przychodow }} PLN</p>
+                <p><strong>Wydatki:</strong> {{ suma_wydatkow }} PLN</p>
+                <p><strong>Saldo:</strong> {{ saldo }} PLN</p>
+                <a href="{% url 'transactions_list' %}" class="btn btn-primary mt-3">Pokaż wszystkie transakcje</a>
+            </div>
+        </div>
+    </div>
+
+    <h2>Twoje transakcje</h2>
+    {% include "transactions_list.html" %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    fetch("/api/summary/monthly/")
+        .then(res => res.json())
+        .then(data => {
+            const ctx = document.getElementById("chartMonthly").getContext("2d");
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: "Przychody",
+                            data: data.income,
+                            backgroundColor: "rgba(54, 162, 235, 0.6)"
+                        },
+                        {
+                            label: "Wydatki",
+                            data: data.expense,
+                            backgroundColor: "rgba(255, 99, 132, 0.6)"
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString("pl-PL", {
+                                        style: "currency",
+                                        currency: "PLN"
+                                    });
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+});
+</script>
+{% endblock %}

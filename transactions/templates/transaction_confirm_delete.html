@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Usuń Wydatek{% endblock %}
+
+{% block content %}
+    <h2>Czy na pewno chcesz usunąć Wydatek <strong>{{ transaction }}</strong>?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="d-flex justify-content-start gap-2 mt-3">
+            <button type="submit" class="btn btn-danger">Usuń</button>
+            <a href="{% url 'transaction_detail' transaction.pk %}" class="btn btn-outline-secondary">Anuluj</a>
+        </div>
+    </form>
+{% endblock %}

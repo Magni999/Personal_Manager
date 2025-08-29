@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Edytuj wydatek{% endblock title %}
+
+{% block content %}
+    <form method="POST">
+        {% csrf_token %}
+        {{form.as_p}}
+        <div class="d-flex justify-content-start gap-2 mb-3">
+            <a href="{% url "transaction_detail" transaction.pk %}" class="btn btn-secondary">Anuluj</a>
+            <button type="submit" class="btn btn-primary">Zapisz</button>
+        </div>
+    </form>
+    <a href="{% url "transactions_list" %}" class="btn btn-outline-secondary mt-2">Powrót do listy wydatków</a>
+{% endblock content %}
